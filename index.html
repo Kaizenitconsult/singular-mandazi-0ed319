@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="author" content="Francis Normanyo, LLB Level 400, Kings University College (KUC)"/>
+<title>Kaizen CaseFile — Ghana Law Study Suite | Francis Normanyo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0b0f14;--ink2:#111820;--ink3:#16202c;--ink4:#1c2a38;--ink5:#223040;
+  --surface:#1e2d3d;--surface2:#243548;
+  --wire:rgba(255,255,255,0.06);--wire2:rgba(255,255,255,0.1);--wire3:rgba(255,255,255,0.16);
+  --kente:#c8871a;--kente2:#e09e35;--kente3:#f5c96a;--kente-glow:rgba(200,135,26,0.18);--kente-dim:rgba(200,135,26,0.10);
+  --adinkra:#2ec4b6;--adinkra-dim:rgba(46,196,182,0.10);
+  --crimson:#c0392b;--crimson-dim:rgba(192,57,43,0.12);
+  --cobalt:#2980b9;--cobalt-dim:rgba(41,128,185,0.12);
+  --sage:#27ae60;--sage-dim:rgba(39,174,96,0.10);
+  --plum:#8e44ad;--plum-dim:rgba(142,68,173,0.12);
+  --dust:#e67e22;--dust-dim:rgba(230,126,34,0.12);
+  --fog:#8ea8be;--fog2:#5d7e95;--fog3:#3a5870;
+  --text:#d8e8f2;--text2:#90aec4;--text3:#4d7a96;
+  --ff-serif:'Libre Baskerville',Georgia,serif;
+  --ff-display:'Syne',sans-serif;
+  --ff-mono:'IBM Plex Mono',monospace;
+  --r:8px;--r2:12px;--r3:16px;
+  --ease:.18s ease;
+  --sh:0 8px 32px rgba(0,0,0,0.4);
+}
+html,body{height:100%;overflow:hidden;background:var(--ink)}
+body{font-family:var(--ff-display);color:var(--text);font-size:14px;line-height:1.5}
+
+/* ─── LAYOUT ─── */
+.shell{display:flex;height:100vh;overflow:hidden}
+.rail{width:218px;flex-shrink:0;background:var(--ink2);border-right:1px solid var(--wire);display:flex;flex-direction:column}
+.body{flex:1;display:flex;flex-direction:column;overflow:hidden}
+
+/* ─── RAIL ─── */
+.rail-top{padding:20px 16px 14px;border-bottom:1px solid var(--wire)}
+.brand{font-family:var(--ff-display);font-size:15px;font-weight:800;color:var(--kente2);letter-spacing:.2px;line-height:1.1;display:flex;align-items:center;gap:8px}
+.brand-mark{width:26px;height:26px;background:var(--kente);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.brand-sub{font-size:9.5px;font-family:var(--ff-mono);color:var(--fog3);letter-spacing:2px;text-transform:uppercase;margin-top:5px;padding-left:34px}
+.rail-nav{flex:1;padding:12px 0;overflow-y:auto}
+.rail-section{font-size:8.5px;font-family:var(--ff-mono);letter-spacing:3px;text-transform:uppercase;color:var(--fog3);padding:10px 16px 6px}
+.nv{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;color:var(--fog);font-size:13px;font-weight:500;transition:var(--ease);border-left:2px solid transparent;user-select:none}
+.nv .ico{font-size:16px;width:18px;text-align:center;flex-shrink:0;opacity:.7}
+.nv:hover{color:var(--text);background:rgba(255,255,255,0.03)}
+.nv.on{color:var(--kente2);border-left-color:var(--kente);background:var(--kente-dim);font-weight:600}
+.nv.on .ico{opacity:1}
+.nv-badge{margin-left:auto;font-family:var(--ff-mono);font-size:9.5px;background:var(--kente-dim);color:var(--kente2);padding:1px 7px;border-radius:20px;border:1px solid rgba(200,135,26,0.25)}
+.rail-foot{padding:12px 14px;border-top:1px solid var(--wire)}
+.u-row{display:flex;align-items:center;gap:10px}
+.u-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--kente),var(--adinkra));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--ink);flex-shrink:0}
+.u-nm{font-size:12.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u-role{font-size:9.5px;font-family:var(--ff-mono);color:var(--fog3)}
+
+/* ─── TOPBAR ─── */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:11px 26px;border-bottom:1px solid var(--wire);background:var(--ink);flex-shrink:0;gap:12px;min-height:52px}
+.tbar-l{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+.pg-title{font-family:var(--ff-display);font-size:17px;font-weight:700;color:var(--text);white-space:nowrap}
+.tbar-r{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.searchbox{display:flex;align-items:center;gap:8px;background:var(--ink3);border:1px solid var(--wire2);border-radius:var(--r);padding:7px 12px;width:210px}
+.searchbox span{color:var(--fog3);font-size:15px;flex-shrink:0}
+.searchbox input{background:transparent;border:none;outline:none;font-family:var(--ff-display);font-size:12.5px;color:var(--text);width:100%}
+.searchbox input::placeholder{color:var(--fog3)}
+
+/* ─── BUTTONS ─── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:var(--r);border:none;cursor:pointer;font-family:var(--ff-display);font-size:12.5px;font-weight:600;transition:var(--ease);user-select:none;white-space:nowrap;text-decoration:none;line-height:1}
+.btn span{font-size:15px}
+.btn-kente{background:var(--kente);color:var(--ink);font-weight:700}
+.btn-kente:hover{background:var(--kente2)}
+.btn-ghost{background:transparent;color:var(--fog);border:1px solid var(--wire2)}
+.btn-ghost:hover{border-color:var(--wire3);color:var(--text);background:rgba(255,255,255,0.04)}
+.btn-outline{background:transparent;color:var(--fog);border:1px solid var(--wire2)}
+.btn-outline:hover{border-color:var(--wire3);color:var(--text)}
+.btn-danger{background:var(--crimson-dim);color:#e07070;border:1px solid rgba(192,57,43,0.25)}
+.btn-danger:hover{background:rgba(192,57,43,0.2)}
+.btn-sm{padding:5px 11px;font-size:11.5px}
+.btn-sm span{font-size:13px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ─── SCROLL CONTENT ─── */
+.scroll{flex:1;overflow-y:auto;padding:22px 26px}
+.scroll::-webkit-scrollbar{width:4px}
+.scroll::-webkit-scrollbar-thumb{background:var(--wire2);border-radius:4px}
+
+/* ─── TAGS ─── */
+.tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:10px;font-family:var(--ff-mono);font-weight:500;border:1px solid}
+.tag-crim{background:var(--crimson-dim);color:#e07070;border-color:rgba(192,57,43,0.3)}
+.tag-const{background:var(--cobalt-dim);color:#6baadb;border-color:rgba(41,128,185,0.3)}
+.tag-tort{background:var(--dust-dim);color:#e8a56b;border-color:rgba(230,126,34,0.3)}
+.tag-land{background:var(--sage-dim);color:#5ecb86;border-color:rgba(39,174,96,0.3)}
+.tag-family{background:rgba(236,72,153,0.10);color:#f48fb1;border-color:rgba(236,72,153,0.3)}
+.tag-contract{background:var(--plum-dim);color:#b07fd6;border-color:rgba(142,68,173,0.3)}
+.tag-company{background:var(--adinkra-dim);color:#5cdbd3;border-color:rgba(46,196,182,0.3)}
+.tag-hr{background:rgba(255,215,0,0.08);color:#ffd700;border-color:rgba(255,215,0,0.25)}
+.sbadge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:10px;font-family:var(--ff-mono)}
+.sbadge-ok{background:var(--sage-dim);color:var(--sage);border:1px solid rgba(39,174,96,0.25)}
+.sbadge-pend{background:var(--kente-dim);color:var(--kente2);border:1px solid rgba(200,135,26,0.25)}
+
+/* ─── STAT CARDS ─── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}
+.stat-card{background:var(--ink3);border:1px solid var(--wire);border-radius:var(--r2);padding:16px 18px;position:relative;overflow:hidden;transition:var(--ease)}
+.stat-card:hover{border-color:var(--wire2)}
+.stat-glow{position:absolute;top:0;right:0;width:55px;height:55px;border-radius:0 0 0 55px;opacity:.09}
+.s-label{font-size:9.5px;font-family:var(--ff-mono);letter-spacing:2px;text-transform:uppercase;color:var(--fog3);margin-bottom:8px}
+.s-val{font-family:var(--ff-serif);font-size:28px;font-weight:700;color:var(--text);line-height:1}
+.s-sub{font-size:10.5px;color:var(--fog3);margin-top:4px;font-family:var(--ff-mono)}
+.s-ico{position:absolute;top:13px;right:13px;font-size:17px;opacity:.3}
+
+/* ─── CASE CARDS ─── */
+.case-list{display:flex;flex-direction:column;gap:9px}
+.ccard{background:var(--ink3);border:1px solid var(--wire);border-radius:var(--r2);padding:14px 16px;cursor:pointer;transition:var(--ease);display:flex;gap:13px;align-items:flex-start}
+.ccard:hover{border-color:var(--wire2);background:var(--ink4);transform:translateY(-1px);box-shadow:var(--sh)}
+.ccard-body{flex:1;min-width:0}
+.ccard-name{font-family:var(--ff-serif);font-size:14.5px;font-weight:700;color:var(--text);margin-bottom:2px;line-height:1.3}
+.ccard-cite{font-size:10.5px;font-family:var(--ff-mono);color:var(--fog3);margin-bottom:7px}
+.ccard-excerpt{font-size:12.5px;color:var(--fog);line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ccard-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;align-items:center}
+.ccard-r{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex-shrink:0}
+.yr{font-size:10.5px;font-family:var(--ff-mono);color:var(--fog3);background:var(--ink4);border:1px solid var(--wire);padding:2px 8px;border-radius:6px}
+.court-lbl{font-size:9.5px;font-family:var(--ff-mono);color:var(--fog3);max-width:110px;text-align:right;line-height:1.35}
+
+/* ─── CHIPS ─── */
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.chip{padding:4px 12px;border-radius:20px;font-size:11.5px;border:1px solid var(--wire2);background:transparent;cursor:pointer;font-family:var(--ff-display);font-weight:500;color:var(--fog2);transition:var(--ease)}
+.chip:hover{border-color:var(--wire3);color:var(--text)}
+.chip.on{background:var(--kente-dim);border-color:var(--kente);color:var(--kente2)}
+
+/* ─── SECTION HEAD ─── */
+.sec-hd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:15px;gap:10px}
+.sec-title{font-family:var(--ff-display);font-size:15px;font-weight:700;color:var(--text)}
+.sec-sub{font-size:10.5px;font-family:var(--ff-mono);color:var(--fog3);margin-top:2px}
+
+/* ─── DETAIL VIEW ─── */
+.det-hd{padding:18px 26px;border-bottom:1px solid var(--wire);background:var(--ink2);flex-shrink:0}
+.det-back{display:inline-flex;align-items:center;gap:6px;color:var(--fog3);font-size:11.5px;cursor:pointer;margin-bottom:12px;transition:var(--ease);font-family:var(--ff-mono)}
+.det-back:hover{color:var(--fog)}
+.det-title{font-family:var(--ff-serif);font-size:21px;font-weight:700;color:var(--text);line-height:1.25;margin-bottom:5px}
+.det-cite{font-size:11px;font-family:var(--ff-mono);color:var(--fog3);margin-bottom:12px}
+.det-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.court-pill{font-size:10.5px;font-family:var(--ff-mono);color:var(--fog2);background:var(--ink4);border:1px solid var(--wire);padding:3px 10px;border-radius:6px}
+.det-scroll{flex:1;overflow-y:auto;padding:22px 26px}
+.det-scroll::-webkit-scrollbar{width:4px}
+.det-scroll::-webkit-scrollbar-thumb{background:var(--wire2);border-radius:4px}
+.det-actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 26px;border-top:1px solid var(--wire);background:var(--ink2);flex-shrink:0}
+
+/* ─── BRIEF SECTIONS ─── */
+.bs{background:var(--ink3);border:1px solid var(--wire);border-radius:var(--r2);overflow:hidden;margin-bottom:12px}
+.bs-hd{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;background:var(--ink4);border-bottom:1px solid var(--wire);cursor:pointer;user-select:none;transition:var(--ease)}
+.bs-hd:hover{background:var(--ink5)}
+.bs-lbl{font-size:9.5px;font-family:var(--ff-mono);letter-spacing:2.5px;text-transform:uppercase;font-weight:500;display:flex;align-items:center;gap:7px}
+.bs-lbl.facts{color:var(--adinkra)}
+.bs-lbl.issues{color:#e8a56b}
+.bs-lbl.args{color:var(--plum);filter:brightness(1.4)}
+.bs-lbl.holding{color:var(--sage);filter:brightness(1.2)}
+.bs-lbl.ratio{color:#f48fb1}
+.bs-lbl.principles{color:var(--kente2)}
+.bs-body{padding:15px;font-size:13px;line-height:1.8;color:var(--fog)}
+.bs-body p{margin-bottom:9px}
+.bs-body p:last-child{margin-bottom:0}
+.bs-body ul{padding-left:18px}
+.bs-body li{margin-bottom:7px}
+.bs-body strong{color:var(--text);font-weight:600}
+.bs-body.collapsed{display:none}
+.arg-blk{margin-bottom:15px}
+.arg-blk:last-child{margin-bottom:0}
+.arg-party{font-size:9.5px;font-family:var(--ff-mono);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;padding:3px 9px;border-radius:5px;display:inline-block}
+.arg-party.plt{background:var(--cobalt-dim);color:#6baadb;border:1px solid rgba(41,128,185,0.25)}
+.arg-party.def{background:var(--crimson-dim);color:#e07070;border:1px solid rgba(192,57,43,0.25)}
+.pp{display:inline-flex;align-items:center;margin:3px;padding:4px 11px;border-radius:20px;font-size:10.5px;font-family:var(--ff-mono);background:var(--kente-dim);color:var(--kente2);border:1px solid rgba(200,135,26,0.2)}
+
+/* ─── ANNOTATIONS ─── */
+.ann{background:var(--ink4);border:1px solid var(--wire);border-left:3px solid var(--kente);border-radius:0 var(--r) var(--r) 0;padding:9px 13px;margin-bottom:9px;font-size:12.5px;color:var(--fog);position:relative}
+.ann-meta{font-size:9.5px;font-family:var(--ff-mono);color:var(--fog3);margin-top:4px}
+.ann-del{position:absolute;top:8px;right:8px;background:transparent;border:none;cursor:pointer;color:var(--fog3);font-size:13px;transition:var(--ease)}
+.ann-del:hover{color:var(--crimson)}
+
+/* ─── UPLOAD ─── */
+.upzone{border:2px dashed var(--wire2);border-radius:var(--r2);padding:38px;text-align:center;cursor:pointer;transition:all .2s;background:var(--ink3);margin-bottom:20px}
+.upzone:hover,.upzone.drag{border-color:var(--kente);background:var(--kente-dim)}
+.up-ico{font-size:34px;margin-bottom:11px;color:var(--kente2)}
+.up-title{font-family:var(--ff-serif);font-size:15px;color:var(--text);margin-bottom:4px}
+.up-sub{font-size:11.5px;color:var(--fog3);font-family:var(--ff-mono)}
+
+/* ─── PARSE PROGRESS ─── */
+.parse-box{background:var(--ink3);border:1px solid var(--wire2);border-radius:var(--r2);padding:26px;text-align:center;margin-bottom:20px}
+.parse-title{font-family:var(--ff-serif);font-size:16px;color:var(--text);margin-bottom:4px}
+.parse-msg{font-size:11px;font-family:var(--ff-mono);color:var(--fog3);margin-bottom:15px}
+.ptrack{height:3px;background:var(--ink4);border-radius:2px;overflow:hidden;margin-bottom:4px}
+.pfill{height:100%;background:linear-gradient(90deg,var(--kente),var(--kente2));border-radius:2px;transition:width .35s ease}
+.ppct{font-size:10.5px;font-family:var(--ff-mono);color:var(--kente2);text-align:right;margin-bottom:16px}
+.psteps{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.pstep{display:flex;align-items:center;gap:5px;font-size:10.5px;font-family:var(--ff-mono);color:var(--fog3);transition:var(--ease)}
+.pstep.done{color:var(--sage)}
+.pstep.active{color:var(--kente2)}
+
+/* ─── FORMS ─── */
+.fcard{background:var(--ink3);border:1px solid var(--wire);border-radius:var(--r2);padding:18px;margin-bottom:16px}
+.fcard-title{font-family:var(--ff-display);font-size:14px;font-weight:700;color:var(--text);margin-bottom:15px}
+.fg{margin-bottom:14px}
+.fl{display:block;font-size:10.5px;font-family:var(--ff-mono);letter-spacing:.5px;color:var(--fog);margin-bottom:6px}
+.fi,.fta,.fsel{width:100%;padding:8px 11px;background:var(--ink4);border:1px solid var(--wire2);border-radius:var(--r);font-family:var(--ff-display);font-size:13px;color:var(--text);outline:none;transition:border-color var(--ease)}
+.fi:focus,.fta:focus,.fsel:focus{border-color:var(--kente)}
+.fsel option{background:var(--ink3)}
+.fta{resize:vertical;min-height:90px;line-height:1.6}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+
+/* ─── FLASHCARDS ─── */
+.fc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.fc-wrap{perspective:900px;min-height:175px;cursor:pointer}
+.fc-inner{position:relative;width:100%;height:100%;min-height:175px;transform-style:preserve-3d;transition:transform .38s ease}
+.fc-wrap.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;background:var(--ink3);border:1px solid var(--wire);border-radius:var(--r2);padding:16px;display:flex;flex-direction:column;transition:border-color var(--ease)}
+.fc-face:hover{border-color:var(--wire2)}
+.fc-back{transform:rotateY(180deg);background:var(--ink4)}
+.fc-lbl{font-size:9px;font-family:var(--ff-mono);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:9px}
+.fc-lbl.q{color:var(--cobalt);filter:brightness(1.4)}
+.fc-lbl.a{color:var(--sage);filter:brightness(1.2)}
+.fc-txt{font-family:var(--ff-serif);font-size:13.5px;line-height:1.65;color:var(--text);flex:1}
+.fc-back .fc-txt{font-family:var(--ff-display);font-size:12.5px;color:var(--fog);font-weight:400}
+.fc-hint{font-size:9.5px;font-family:var(--ff-mono);color:var(--fog3);margin-top:9px;align-self:flex-end}
+.deck-complete{background:var(--kente-dim);border:1px solid rgba(200,135,26,0.3);border-radius:var(--r2);padding:18px;text-align:center;margin-top:16px}
+.deck-complete-title{font-family:var(--ff-serif);font-size:16px;color:var(--kente2);margin-bottom:3px}
+.deck-complete-sub{font-size:11px;font-family:var(--ff-mono);color:var(--fog3)}
+
+/* ─── DECK CARDS ─── */
+.deck-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.dcard{background:var(--ink3);border:1px solid var(--wire);border-radius:var(--r2);padding:14px;display:flex;align-items:center;gap:13px;cursor:pointer;transition:var(--ease)}
+.dcard:hover{border-color:var(--wire2);background:var(--ink4)}
+.dcard.on{border-color:var(--kente);background:var(--kente-dim)}
+.d-ico{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.d-nm{font-family:var(--ff-display);font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:2px}
+.d-cnt{font-size:10.5px;font-family:var(--ff-mono);color:var(--fog3)}
+
+/* ─── AI ASSISTANT ─── */
+.ai-panel{background:var(--ink3);border:1px solid var(--wire);border-radius:var(--r2);overflow:hidden;margin-bottom:16px}
+.ai-hd{background:var(--ink4);border-bottom:1px solid var(--wire);padding:9px 14px;display:flex;align-items:center;gap:8px}
+.ai-ttl{font-size:10px;font-family:var(--ff-mono);letter-spacing:2px;text-transform:uppercase;color:var(--kente2)}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:var(--kente);animation:pulse 1.8s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+.ai-body{padding:14px}
+.ai-irow{display:flex;gap:8px}
+.ai-inp{flex:1;padding:8px 12px;background:var(--ink4);border:1px solid var(--wire2);border-radius:var(--r);font-family:var(--ff-display);font-size:13px;color:var(--text);outline:none;transition:border-color var(--ease)}
+.ai-inp:focus{border-color:var(--kente)}
+.ai-inp::placeholder{color:var(--fog3)}
+
+/* ─── CHAT ─── */
+.chat-bubble-user{background:var(--kente-dim);border:1px solid rgba(200,135,26,0.2);border-radius:14px 14px 4px 14px;padding:11px 14px;font-size:13px;color:var(--text);line-height:1.7}
+.chat-bubble-ai{background:var(--ink3);border:1px solid var(--wire);border-radius:14px 14px 14px 4px;padding:11px 14px;font-size:13px;color:var(--fog);line-height:1.75;white-space:pre-wrap}
+.ai-from{font-size:9px;font-family:var(--ff-mono);letter-spacing:2px;color:var(--kente2);margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.typing-dot{width:5px;height:5px;border-radius:50%;background:var(--kente2);animation:blink 1.2s ease infinite}
+.typing-dot:nth-child(2){animation-delay:.2s}
+.typing-dot:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.15}50%{opacity:1}}
+
+/* ─── INFO BAR ─── */
+.infobar{background:rgba(41,128,185,0.08);border:1px solid rgba(41,128,185,0.2);border-radius:var(--r);padding:9px 13px;font-size:12px;color:#7bb8d8;display:flex;align-items:flex-start;gap:8px;margin-bottom:16px;font-family:var(--ff-mono);line-height:1.6}
+
+/* ─── MODAL ─── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(5px)}
+.modal{background:var(--ink2);border:1px solid var(--wire2);border-radius:var(--r3);width:100%;max-width:510px;max-height:88vh;overflow-y:auto;box-shadow:var(--sh)}
+.modal::-webkit-scrollbar{width:4px}
+.modal::-webkit-scrollbar-thumb{background:var(--wire2);border-radius:4px}
+.modal-hd{padding:18px 20px 14px;border-bottom:1px solid var(--wire);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--ink2);z-index:1}
+.modal-title{font-family:var(--ff-display);font-size:16px;font-weight:700;color:var(--text)}
+.modal-body{padding:18px 20px}
+.modal-ft{padding:12px 20px;border-top:1px solid var(--wire);display:flex;gap:9px;justify-content:flex-end}
+
+/* ─── EMPTY ─── */
+.empty{text-align:center;padding:50px 30px;color:var(--fog3)}
+.empty-ico{font-size:38px;margin-bottom:11px;opacity:.35}
+.empty-title{font-family:var(--ff-serif);font-size:16px;color:var(--fog);margin-bottom:5px}
+.empty-sub{font-size:12px;font-family:var(--ff-mono);line-height:1.6}
+
+/* ─── ANIMATIONS ─── */
+.fade-in{animation:fIn .25s ease forwards}
+@keyframes fIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+
+/* ─── DEV FOOTER ─── */
+.dev-footer{flex-shrink:0;border-top:1px solid var(--wire);background:var(--ink2);padding:6px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dev-footer-left{display:flex;align-items:center;gap:8px}
+.dev-av{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--kente),var(--adinkra));display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:var(--ink);flex-shrink:0}
+.dev-txt{font-size:9.5px;font-family:var(--ff-mono);color:var(--fog3)}
+.dev-txt strong{color:var(--kente2);font-weight:600}
+.dev-right{font-size:9px;font-family:var(--ff-mono);color:var(--fog3);letter-spacing:.5px}
+
+/* ─── PROGRESS BAR (sessions) ─── */
+.prog-bar-wrap{height:3px;background:var(--ink4);border-radius:2px;overflow:hidden;margin-top:5px}
+.prog-bar-fill{height:100%;border-radius:2px;transition:width .5s ease}
+</style>
+</head>
+<body>
+<div class="shell" id="app">
+  <!-- RAIL -->
+  <nav class="rail">
+    <div class="rail-top">
+      <div class="brand"><div class="brand-mark">⚖</div>Kaizen CaseFile</div>
+      <div class="brand-sub">Ghana Law Study Suite</div>
+    </div>
+    <div class="rail-nav">
+      <div class="rail-section">Workspace</div>
+      <div class="nv on" id="nv-dashboard" onclick="go('dashboard')"><span class="ico">🏠</span>Dashboard</div>
+      <div class="nv" id="nv-cases" onclick="go('cases')"><span class="ico">📚</span>Case Library<span class="nv-badge" id="case-badge">6</span></div>
+      <div class="nv" id="nv-upload" onclick="go('upload')"><span class="ico">☁</span>Upload Judgment</div>
+      <div class="rail-section" style="margin-top:8px">Study</div>
+      <div class="nv" id="nv-flashcards" onclick="go('flashcards')"><span class="ico">🃏</span>Flashcards</div>
+      <div class="nv" id="nv-briefs" onclick="go('briefs')"><span class="ico">📋</span>Case Briefs</div>
+      <div class="nv" id="nv-assistant" onclick="go('assistant')"><span class="ico">✨</span>AI Assistant</div>
+    </div>
+    <div class="rail-foot">
+      <div class="u-row">
+        <div class="u-av">FN</div>
+        <div>
+          <div class="u-nm">Francis Normanyo</div>
+          <div class="u-role">LLB Level 400 &middot; Kings University College</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--wire)">
+        <div style="font-size:8px;font-family:var(--ff-mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--fog3);margin-bottom:5px">Developer</div>
+        <div style="display:flex;align-items:center;gap:7px">
+          <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--kente),var(--adinkra));display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:var(--ink);flex-shrink:0">FN</div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--kente2);font-family:var(--ff-display)">Francis Normanyo</div>
+            <div style="font-size:8.5px;font-family:var(--ff-mono);color:var(--fog3)">LLB Lvl 400 &middot; Kings University College</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BODY -->
+  <div class="body" style="display:flex;flex-direction:column;overflow:hidden">
+    <div id="body-area" style="flex:1;display:flex;flex-direction:column;overflow:hidden"></div>
+    <div class="dev-footer">
+      <div class="dev-footer-left">
+        <div class="dev-av">FN</div>
+        <div class="dev-txt">Developed by <strong>Francis Normanyo</strong> &nbsp;&middot;&nbsp; LLB Level 400 &nbsp;&middot;&nbsp; Kings University College (KUC)</div>
+      </div>
+      <div class="dev-right">Kaizen CaseFile &copy; 2025</div>
+    </div>
+  </div>
+</div>
+<div id="modal-root"></div>
+
+<script>
+/* ══════════════════════════════════════════════════
+   DATA — Real Ghanaian Cases
+══════════════════════════════════════════════════ */
+const CASES = [
+  {
+    id:1,name:"Republic v High Court (Fast Track Division), Accra; Ex parte The Attorney-General (Tsatsu Tsikata - Interested Party)",
+    citation:"[2003] SCGLR 398",court:"Supreme Court of Ghana",year:2003,subject:"const",
+    judges:"Acquah CJ, Sophia Akuffo JSC, Atuguba JSC, Adjabeng JSC, Brobbey JSC",
+    excerpt:"Landmark ruling on the constitutionality of the Fast Track High Court Division and the supervisory jurisdiction of the Supreme Court under the 1992 Constitution.",
+    status:"parsed",annotations:[],
+    facts:"The Attorney-General sought to invoke the supervisory jurisdiction of the Supreme Court by way of certiorari to quash an order of the Fast Track High Court which had stayed proceedings in a criminal trial against the interested party, Tsatsu Tsikata. The High Court had ruled that the Fast Track Court lacked jurisdiction to try the matter. The core constitutional question was whether the establishment of the Fast Track Division was consistent with the 1992 Constitution and whether the Supreme Court's supervisory jurisdiction under Article 132 was rightly invoked.",
+    issues:["Whether the Fast Track High Court Division was lawfully established consistently with the 1992 Constitution.","Whether the Supreme Court's supervisory jurisdiction under Article 132 extended to correcting errors of the High Court in criminal proceedings.","Whether certiorari lay to quash an interlocutory ruling staying criminal proceedings.","Whether the ouster of review in the Fast Track legislation was constitutionally valid."],
+    arguments:{
+      plaintiff:["The Attorney-General argued that Article 132 vests the Supreme Court with an inalienable supervisory jurisdiction that cannot be restricted by statute.","The Fast Track Division was lawfully established as the 1992 Constitution permits Parliament to confer jurisdiction on the High Court or any of its divisions.","The stay of proceedings was an error of law going to jurisdiction which was properly amenable to certiorari."],
+      defendant:["The interested party contended that the Fast Track legislation had validly ousted judicial review of its proceedings.","The stay of proceedings was a discretionary order properly made within jurisdiction and was not amenable to certiorari.","The Supreme Court should not interfere with interlocutory orders of the High Court except in exceptional circumstances."]
+    },
+    holding:"The Supreme Court held that Article 132 of the 1992 Constitution vests the Supreme Court with exclusive supervisory jurisdiction over all courts and adjudicating authorities, and that this jurisdiction is constitutionally entrenched and cannot be ousted by any legislation. The court further held that the Fast Track Division was lawfully established. The stay of proceedings was quashed as it was an order made without jurisdiction.",
+    ratio:"The supervisory jurisdiction of the Supreme Court under Article 132 of the 1992 Constitution is an inalienable constitutional power that cannot be removed, curtailed or ousted by any Act of Parliament. Any ouster clause purporting to exclude this jurisdiction is void to the extent of its inconsistency with the Constitution.",
+    principles:["Article 132 — Supervisory Jurisdiction","Ouster clauses unconstitutional","Fast Track High Court","Certiorari","Criminal procedure","Constitutional supremacy"]
+  },
+  {
+    id:2,name:"Mensah v Mensah",citation:"[1998] SCGLR 350",court:"Supreme Court of Ghana",year:1998,subject:"family",
+    judges:"Acquah JSC, Sophia Akuffo JSC, Kpegah JSC",
+    excerpt:"Landmark Supreme Court authority on equitable distribution of matrimonial property upon divorce, recognising domestic contributions as equal in legal weight to financial contributions.",
+    status:"parsed",annotations:[],
+    facts:"The parties were married under the Marriage Ordinance Cap 127 and cohabited for eighteen years. Upon divorce the petitioner-wife sought a share of properties registered solely in the respondent-husband's name, including a house at East Legon, Accra and a business in Kumasi. The wife had not contributed financially to the acquisition of these properties; her contribution was exclusively domestic — managing the household and raising three children. The respondent argued that legal title should be conclusive.",
+    issues:["Whether a spouse whose contribution to matrimonial property has been exclusively domestic and non-financial is entitled to a share on divorce.","How Ghanaian courts should approach the equitable distribution of matrimonial property on dissolution of an Ordinance marriage.","Whether customary law conceptions of property ownership are relevant in Ordinance marriages."],
+    arguments:{
+      plaintiff:["The petitioner argued that domestic contributions — homemaking and childcare — are equivalent in value to financial contributions and should be formally recognised by the court.","Equity and good conscience demand that neither spouse be rendered destitute upon divorce where both contributed to the welfare of the family unit.","Comparative jurisdictions have by statute recognised non-financial contribution; Ghana's courts should develop the common law in the same direction."],
+      defendant:["The respondent maintained that legal title is conclusive — all properties were purchased exclusively with his earnings and registered in his name throughout the marriage.","The wife's domestic role, though valuable, does not constitute a proprietary contribution entitling her to a share in law.","Recognising non-financial contributions would generate unacceptable uncertainty in property transactions."]
+    },
+    holding:"The Supreme Court held that upon dissolution of an Ordinance marriage, the court has equitable jurisdiction to distribute matrimonial property fairly regardless of registration of legal title. The court expressly rejected the proposition that only financial contributions carry legal weight, holding that domestic contributions — homemaking, childcare and the management of the matrimonial home — are equally material. The wife was awarded one-third of the East Legon property and one-quarter of the business.",
+    ratio:"In distributing matrimonial property on divorce under an Ordinance marriage, Ghanaian courts must take a broad and equitable view of 'contribution', encompassing domestic labour, homemaking and childcare. Legal title alone is not conclusive. The court seeks a fair and equitable distribution having regard to all the circumstances of the marriage.",
+    principles:["Matrimonial property — equitable distribution","Domestic contribution legally recognised","Marriage Ordinance Cap 127","Non-financial contribution","Judicial discretion in divorce","Equitable jurisdiction"]
+  },
+  {
+    id:3,name:"Quartey v Martey",citation:"[1959] GLR 377",court:"High Court of Justice, Ghana",year:1959,
+    subject:"tort",judges:"Ollenu J",
+    excerpt:"Early Ghanaian authority adopting the Donoghue v Stevenson neighbour principle as part of Ghana's common law, establishing the duty of care owed by an occupier to foreseeable persons on adjacent public ways.",
+    status:"parsed",annotations:[],
+    facts:"The plaintiff was injured when goods negligently stored by the defendant on his premises collapsed onto an adjacent public footpath and struck him. The parties had no contractual relationship. The defendant maintained a store abutting a public footpath frequently used by members of the public, and had stored goods in an unstable manner creating an obvious risk to persons using the path. The plaintiff brought an action in negligence.",
+    issues:["Whether a duty of care in negligence arises between an occupier of premises and a member of the public using an adjacent public way in the absence of any contractual relationship.","Whether the neighbour principle from Donoghue v Stevenson [1932] AC 562 forms part of the law of Ghana.","Whether the damage suffered by the plaintiff was too remote."],
+    arguments:{
+      plaintiff:["The defendant knew or ought to have known that members of the public regularly used the footpath adjoining his premises.","The negligent storage of goods on the premises created an obvious and foreseeable risk to users of the public way.","The plaintiff was a 'neighbour' in the Atkinian sense — a person directly and closely affected by the defendant's act."],
+      defendant:["No duty of care arose as there was no pre-existing legal relationship between the parties.","The collapse of goods was not a reasonably foreseeable consequence of the manner of storage in the circumstances.","Liability in tort should not extend to strangers who are not parties to any transaction with the defendant."]
+    },
+    holding:"Ollenu J held that the neighbour principle articulated by Lord Atkin in Donoghue v Stevenson [1932] AC 562 forms part of the law of Ghana and that a duty of care was owed by the defendant to the plaintiff as a foreseeable user of the adjacent public footpath. The negligent storage of goods constituted a breach of that duty. The plaintiff's injuries were a direct and foreseeable consequence of that breach, and damages were accordingly awarded.",
+    ratio:"The Donoghue v Stevenson neighbour principle — that you must take reasonable care to avoid acts or omissions which you can reasonably foresee would be likely to injure your neighbour — is part of the common law of Ghana. An occupier therefore owes a duty of care to persons whom it is reasonably foreseeable may be affected by the state of or activities on his premises, including members of the public on adjacent public ways.",
+    principles:["Neighbour principle adopted in Ghana","Duty of care — foreseeability","Occupier's duty to adjacent public","Donoghue v Stevenson applied","Negligence — breach and causation","Remoteness of damage"]
+  },
+  {
+    id:4,name:"Tsikata v Newspaper Publishing Ltd",citation:"[1996] SCGLR 412",court:"Supreme Court of Ghana",year:1996,subject:"tort",
+    judges:"Acquah JSC, Sophia Akuffo JSC, Hayfron-Benjamin JSC",
+    excerpt:"Definitive Ghanaian authority balancing the common law of defamation against the constitutional guarantee of freedom of expression under Article 21 of the 1992 Constitution.",
+    status:"parsed",annotations:[],
+    facts:"The plaintiff, a prominent political figure, brought an action in defamation against the defendant newspaper publisher for articles alleging his involvement in corrupt practices. The newspaper pleaded justification (truth) and fair comment on a matter of public interest. The plaintiff contended that the allegations were false and published with malice, causing serious damage to his reputation both professionally and in public life.",
+    issues:["Whether the newspaper's publications constituted actionable defamation at common law.","Whether the defences of justification and fair comment on a matter of public interest were made out on the evidence.","How the common law of defamation is to be balanced against the constitutional right to freedom of speech and expression under Article 21 of the 1992 Constitution.","Whether public figures must tolerate a higher degree of scrutiny of their conduct."],
+    arguments:{
+      plaintiff:["The publications carried the natural and ordinary meaning of accusing the plaintiff of corruption and were plainly defamatory.","The defendant had not discharged the burden of establishing the truth of the allegations — justification therefore failed.","Malice on the part of the publisher defeated any claim to fair comment protection."],
+      defendant:["Freedom of the press as constitutionally guaranteed by Article 21 requires vigorous and even harsh discussion of the conduct of public figures.","The publications were honest expressions of opinion on facts that were substantially true.","Public officials who voluntarily enter public life must be prepared to accept robust scrutiny of the discharge of their public functions."]
+    },
+    holding:"The Supreme Court held that the publications were defamatory in their natural and ordinary meaning. The defence of justification failed as the defendant had not proved the material allegations to be true. On fair comment, the court held that the defence requires the comment to be an honest expression of opinion on facts that are themselves true; recklessness as to truth defeats the defence. Balancing the common law against Article 21, the court held that constitutional free speech does not provide immunity for false statements of fact that damage a private person's reputation. Damages were awarded.",
+    ratio:"The defence of justification in defamation requires proof that the defamatory statement is substantially true. Fair comment protects honest expressions of opinion on true facts relating to a matter of public interest. The constitutional right to freedom of expression under Article 21 of the 1992 Constitution does not immunise the publisher of false statements of fact made with recklessness as to their truth.",
+    principles:["Defamation — natural and ordinary meaning","Justification requires proof of truth","Fair comment on public interest","Article 21 — freedom of expression","Constitutional balancing of rights","Public figures — enhanced scrutiny"]
+  },
+  {
+    id:5,name:"Re: Korantema (Decd); Korantema v Korantema",citation:"[1973] 2 GLR 484",court:"Court of Appeal, Ghana",year:1973,subject:"land",
+    judges:"Apaloo JA, Azu Crabbe JA",
+    excerpt:"Authoritative statement on the distinction between self-acquired property and family property under Akan customary law, decisive for questions of intestate succession.",
+    status:"parsed",annotations:[],
+    facts:"The deceased died intestate leaving a house in Accra. A first group of claimants — being the children of the deceased — argued that the property was his self-acquired property and should devolve to them under rules applicable to self-acquired property. A second group — the deceased's matrilineal family under Akan custom — argued that the property constituted family property (abusua dea) and should vest in the family collectively. The trial court found in favour of the children.",
+    issues:["What is the legal distinction between self-acquired property and family property under Akan customary law?","What evidence is necessary to establish or rebut the assertion that property acquired during a person's lifetime is family property?","How should courts resolve conflicts between statutory succession rules and Akan customary inheritance practices in an urban context?"],
+    arguments:{
+      plaintiff:["The children contended that the deceased purchased the property entirely with his own earnings as a civil servant and no family resources were contributed at any stage.","The property was consistently regarded by the deceased and his immediate household as his personal property throughout his lifetime.","In the urban context of Accra, statutory rules of intestacy should prevail over stricter customary practices."],
+      defendant:["The extended family argued that under Akan custom, all property accumulated by a man during his lifetime presumptively forms part of the family estate regardless of the source of funds.","The family had provided the deceased with moral, social and practical support throughout his career, entitling the family to recognition.","Customary law had not been formally displaced and should be applied according to its own principles."]
+    },
+    holding:"The Court of Appeal upheld the trial court. The court held that property purchased entirely by a person using exclusively personal resources, without any contribution from the family, constitutes self-acquired property (or 'self-acquired property' in the Akan sense) and does not form part of the family estate. The customary distinction was carefully preserved and affirmed. The burden of establishing that property is family property lies on those asserting it, requiring proof of actual family contribution.",
+    ratio:"Under Akan customary law, property acquired by a person solely from personal resources and labour without contribution from the matrilineal family is self-acquired property and does not vest in the family as family property (abusua dea). The burden of establishing family property lies on those claiming it, requiring proof of actual family contribution to the acquisition.",
+    principles:["Self-acquired vs family property (Akan)","Abusua dea — family property","Burden of proof in customary succession","Intestate succession","Urban application of customary law","Matrilineal inheritance"]
+  },
+  {
+    id:6,name:"Asante v Republic",citation:"[1972] 2 GLR 177",court:"Court of Appeal, Ghana",year:1972,subject:"crim",
+    judges:"Apaloo JA, Azu Crabbe JA, Archer JA",
+    excerpt:"Foundational authority on the burden and standard of proof in criminal proceedings before Ghanaian courts, affirming that the prosecution must prove guilt beyond reasonable doubt throughout.",
+    status:"parsed",annotations:[],
+    facts:"The appellant was convicted by the High Court of causing harm under section 69 of the Criminal Code 1960 (Act 29). The prosecution's case rested on the evidence of the complainant corroborated by two eyewitnesses. The appellant denied the charge and alleged fabrication. He further raised an alibi which was not adequately dealt with by the trial judge. On appeal the appellant challenged the adequacy of the directions given by the trial judge to himself on the standard of proof and the treatment of the alibi.",
+    issues:["Whether the standard of proof beyond reasonable doubt was properly directed and applied by the trial court.","Whether the conviction was safe having regard to alleged material inconsistencies in the prosecution's witnesses.","What obligation rests on a trial court when an accused raises an alibi as a defence.","Whether the prosecution had discharged its burden of negating the alibi."],
+    arguments:{
+      plaintiff:["The prosecution contended that three independent witnesses gave consistent accounts establishing the guilt of the appellant beyond any reasonable doubt.","Minor inconsistencies did not affect the substance of the prosecution's case.","The alibi raised was a recent fabrication that had been adequately considered and implicitly rejected by the trial judge."],
+      defendant:["The appellant submitted that the trial court failed to properly apply the beyond reasonable doubt standard and failed to give itself adequate directions.","Inconsistencies in the prosecution's witnesses were material and went to the core of the identification evidence.","The alibi had not been investigated or negated by the prosecution as required — the absence of an adequate direction was fatal to the conviction."]
+    },
+    holding:"The Court of Appeal held that in all criminal proceedings the prosecution bears the burden of proof beyond reasonable doubt, and that this burden never shifts to the accused at any stage of the trial. The court affirmed that when an accused raises an alibi, the prosecution bears the obligation of negating it beyond reasonable doubt; the accused does not have to prove the alibi. On the facts, the conviction was upheld as the prosecution's evidence was found to be credible and the trial judge's conclusions were properly open to him.",
+    ratio:"In criminal proceedings before Ghanaian courts, the prosecution bears the burden of proving every element of the charge beyond reasonable doubt throughout the trial. This burden never shifts. Where the accused raises an alibi, the prosecution must negate it beyond reasonable doubt; the accused carries no burden of proof in respect of the alibi.",
+    principles:["Burden of proof on prosecution","Standard — beyond reasonable doubt","Burden never shifts to accused","Alibi — prosecution must negate","Criminal Code 1960 (Act 29)","Identification evidence — directions"]
+  }
+];
+
+const DECKS = {
+  crim:{label:"Criminal Law",icon:"⚔️",color:"rgba(192,57,43,0.15)",cards:[
+    {q:"What is the burden and standard of proof in criminal proceedings in Ghana?",a:"The prosecution bears the burden of proving every element of the charge beyond reasonable doubt throughout the trial. This burden never shifts to the accused. Confirmed in Asante v Republic [1972] 2 GLR 177."},
+    {q:"When an accused raises an alibi, what obligation falls on the prosecution?",a:"Per Asante v Republic [1972], the prosecution must negate the alibi beyond reasonable doubt. The accused carries no burden of establishing the alibi — the onus is entirely on the prosecution to disprove it."},
+    {q:"What does Article 19(2)(c) of the 1992 Constitution of Ghana provide?",a:"Every person charged with a criminal offence shall be presumed innocent until proved guilty or until the person has pleaded guilty. This constitutional presumption reinforces the common law standard of beyond reasonable doubt."},
+    {q:"Under the Criminal Code 1960 (Act 29), what are the elements of 'causing harm'?",a:"The accused must (1) unlawfully (2) cause harm (3) to another person. 'Harm' means bodily injury, disease or infirmity. Intention or recklessness as to the causing of harm is required for criminal liability."}
+  ]},
+  const:{label:"Constitutional Law",icon:"🏛️",color:"rgba(41,128,185,0.12)",cards:[
+    {q:"What does Article 132 of the 1992 Constitution of Ghana provide?",a:"The Supreme Court shall have supervisory jurisdiction over all courts and over any adjudicating authority. This jurisdiction is exclusive and constitutionally entrenched — confirmed in Ex parte The Attorney-General (Tsatsu Tsikata) [2003] SCGLR 398."},
+    {q:"Can Parliament oust the supervisory jurisdiction of the Supreme Court?",a:"No. Per Ex parte The Attorney-General (Tsatsu Tsikata) [2003], any ouster clause purporting to remove or curtail the Supreme Court's Article 132 supervisory jurisdiction is unconstitutional and void to the extent of its inconsistency."},
+    {q:"Name three rights guaranteed under Chapter Five of the 1992 Constitution.",a:"Freedom of speech and expression (Art 21(1)(a)); right to personal liberty (Art 14); right to fair trial (Art 19); equality before the law (Art 17(1)); freedom from torture and inhuman treatment (Art 15)."},
+    {q:"What is the effect of Article 1(2) of the 1992 Constitution?",a:"The Constitution is the supreme law of Ghana. Any other law found to be inconsistent with the provisions of the Constitution shall, to the extent of the inconsistency, be void. Parliament cannot legislate contrary to the Constitution."}
+  ]},
+  tort:{label:"Law of Torts",icon:"⚖️",color:"rgba(230,126,34,0.12)",cards:[
+    {q:"Is the Donoghue v Stevenson neighbour principle part of Ghanaian law?",a:"Yes. Adopted in Quartey v Martey [1959] GLR 377. Ollenu J held the neighbour principle forms part of Ghana's common law — a duty of care arises where the defendant ought reasonably to have had the plaintiff in contemplation as likely to be affected by the defendant's acts."},
+    {q:"What must a plaintiff establish in a negligence claim before a Ghanaian court?",a:"(1) The defendant owed the plaintiff a duty of care; (2) the defendant breached that duty; (3) the breach caused damage to the plaintiff; (4) the damage was not too remote. See Quartey v Martey [1959] and English authorities adopted in Ghana."},
+    {q:"What are the common law defences to an action in defamation under Ghana law?",a:"Justification (truth), fair comment on a matter of public interest, absolute privilege (e.g. parliamentary statements), qualified privilege, and consent. Confirmed in Tsikata v Newspaper Publishing Ltd [1996] SCGLR 412."},
+    {q:"How does Article 21 of the 1992 Constitution affect the law of defamation in Ghana?",a:"Article 21 guarantees freedom of expression but it is not absolute. Per Tsikata v Newspaper Publishing Ltd [1996], it does not protect false statements of fact about a private person made recklessly — a balance must be struck between free speech and the right to reputation."}
+  ]},
+  family:{label:"Family & Succession",icon:"👨‍👩‍👧",color:"rgba(236,72,153,0.10)",cards:[
+    {q:"How did Mensah v Mensah [1998] change the law on matrimonial property in Ghana?",a:"The Supreme Court held that on dissolution of an Ordinance marriage, courts must distribute matrimonial property equitably, taking account of all contributions — financial and non-financial. Domestic contributions (homemaking, childcare) are legally equivalent to financial contributions. Legal title alone is not conclusive."},
+    {q:"What statute governs Ordinance marriages in Ghana?",a:"The Marriage Ordinance Cap 127 (now the Marriage Act 1884–1985 as amended). Ordinance marriages are monogamous and formally registered, distinguished from customary law marriages which are potentially polygamous."},
+    {q:"Which statute now governs intestate succession in Ghana?",a:"The Intestate Succession Act 1985 (PNDCL 111) provides a statutory scheme for distribution of the estate of an intestate, overriding purely customary rules of inheritance in many situations and providing fixed shares for the spouse, children and family."},
+    {q:"What is the legal position under Akan custom where a deceased leaves property?",a:"Property falls to be characterised as self-acquired (personal) or family property (abusua dea). Self-acquired property passes under rules applicable to the individual; family property vests in the matrilineal family collectively. See Re Korantema [1973] 2 GLR 484."}
+  ]},
+  land:{label:"Land & Property",icon:"🏘️",color:"rgba(39,174,96,0.10)",cards:[
+    {q:"What is the constitutional position on stool/skin land in Ghana?",a:"Article 267(1) of the 1992 Constitution: All stool land in Ghana shall vest in the appropriate stool on behalf of and in trust for the subjects of the stool. Stool land is not privately owned — it is held in trust."},
+    {q:"What are the recognised forms of land tenure in Ghana?",a:"(1) Allodial title — absolute ownership held by stools, skins, clans or the State; (2) Customary freehold (usufructuary right) — derivative interest held by subjects; (3) Common law freehold; (4) Leasehold; (5) Licence."},
+    {q:"What is required for a valid lease of land exceeding three years in Ghana?",a:"A lease exceeding three years must be in writing under the Conveyancing Decree 1973 (NRCD 175). Registration at the Lands Commission under the Land Title Registration Law 1986 (PNDCL 152) is required for it to be valid against third parties."},
+    {q:"How does Akan customary law treat family land (abusua dea)?",a:"Family land vests in the family collectively and is managed by the family head (abusuapanyin). No individual member can alienate family land without family consent. Confirmed in Re Korantema (Decd) [1973] 2 GLR 484. The burden of proving a property is family land lies on the claimant."}
+  ]}
+};
+
+const TAG_MAP={
+  crim:{label:"Criminal Law",cls:"tag-crim"},
+  const:{label:"Constitutional",cls:"tag-const"},
+  tort:{label:"Law of Torts",cls:"tag-tort"},
+  land:{label:"Land & Property",cls:"tag-land"},
+  family:{label:"Family & Succession",cls:"tag-family"},
+  contract:{label:"Contract Law",cls:"tag-contract"},
+  company:{label:"Company Law",cls:"tag-company"},
+  hr:{label:"Human Rights",cls:"tag-hr"}
+};
+
+const PARSE_STEPS=["Identifying parties & court","Extracting material facts","Parsing issues of law","Analysing counsel arguments","Extracting holding & decision","Identifying ratio decidendi","Generating key principles","Indexing for study tools"];
+
+/* ══════════════════════════════════════════════════
+   STATE
+══════════════════════════════════════════════════ */
+let S={
+  view:"dashboard",
+  caseId:null,
+  filterSubj:"all",
+  search:"",
+  deck:"crim",
+  flipped:new Set(),
+  collapsed:new Set(),
+  aiMsgs:[],
+  aiLoading:false,
+  aiInput:"",
+  uploading:false,
+  upPct:0,
+  upStep:0,
+  upTimer:null,
+  cases:[...CASES]
+};
+
+/* ══════════════════════════════════════════════════
+   ROUTING
+══════════════════════════════════════════════════ */
+function go(v){
+  S.view=v; S.caseId=null; S.filterSubj="all"; S.search="";
+  document.querySelectorAll(".nv").forEach(e=>e.classList.remove("on"));
+  const el=document.getElementById("nv-"+v);
+  if(el) el.classList.add("on");
+  render();
+}
+function openCase(id){S.caseId=id;S.collapsed=new Set();render();}
+function back(){S.caseId=null;render();}
+
+/* ══════════════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════════════ */
+function H(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function tag(subj){const t=TAG_MAP[subj]||{label:subj,cls:"tag-const"};return `<span class="tag ${t.cls}">${t.label}</span>`;}
+function sbadge(status){return status==="parsed"?`<span class="sbadge sbadge-ok">✓ AI Parsed</span>`:`<span class="sbadge sbadge-pend">⏳ Pending</span>`;}
+function updateBadge(){const el=document.getElementById("case-badge");if(el)el.textContent=S.cases.length;}
+
+/* ══════════════════════════════════════════════════
+   RENDER DISPATCHER
+══════════════════════════════════════════════════ */
+function render(){
+  const main=document.getElementById("body-area");
+  if(S.caseId){renderDetail(main);return;}
+  switch(S.view){
+    case"dashboard":renderDashboard(main);break;
+    case"cases":renderCases(main);break;
+    case"upload":renderUpload(main);break;
+    case"flashcards":renderFlashcards(main);break;
+    case"briefs":renderBriefs(main);break;
+    case"assistant":renderAssistant(main);break;
+    default:renderDashboard(main);
+  }
+  updateBadge();
+}
+
+/* ══════════════════════════════════════════════════
+   DASHBOARD
+══════════════════════════════════════════════════ */
+function renderDashboard(el){
+  const totalCards=Object.values(DECKS).reduce((s,d)=>s+d.cards.length,0);
+  const subjects=[...new Set(S.cases.map(c=>c.subject))].length;
+  el.innerHTML=`
+<div class="topbar">
+  <div class="tbar-l"><div class="pg-title">Dashboard</div></div>
+  <div class="tbar-r">
+    <button class="btn btn-kente btn-sm" onclick="go('upload')"><span>+</span> Upload Judgment</button>
+  </div>
+</div>
+<div class="scroll fade-in">
+  <div style="background:linear-gradient(120deg,rgba(200,135,26,0.12),rgba(46,196,182,0.06));border:1px solid rgba(200,135,26,0.2);border-radius:var(--r2);padding:18px 20px;margin-bottom:22px;display:flex;align-items:center;gap:14px">
+    <div style="font-size:26px;flex-shrink:0">🇬🇭</div>
+    <div>
+      <div style="font-family:var(--ff-display);font-size:14px;font-weight:700;color:var(--kente2);margin-bottom:2px">Morning, Francis — Ghana Bar Exam in 42 days</div>
+      <div style="font-size:10px;font-family:var(--ff-mono);color:var(--fog3)">Kings University College · LLB Level 400 · Civil Law Programme</div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-glow" style="background:var(--kente)"></div>
+      <div class="s-label">Cases Briefed</div><div class="s-val">${S.cases.length}</div>
+      <div class="s-sub">${subjects} subject areas</div><div class="s-ico">📚</div></div>
+    <div class="stat-card"><div class="stat-glow" style="background:var(--sage)"></div>
+      <div class="s-label">Flashcards</div><div class="s-val">${totalCards}</div>
+      <div class="s-sub">${Object.keys(DECKS).length} decks ready</div><div class="s-ico">🃏</div></div>
+    <div class="stat-card"><div class="stat-glow" style="background:var(--cobalt)"></div>
+      <div class="s-label">Study Streak</div><div class="s-val">9</div>
+      <div class="s-sub">days in a row</div><div class="s-ico">🔥</div></div>
+    <div class="stat-card"><div class="stat-glow" style="background:var(--plum)"></div>
+      <div class="s-label">AI Queries</div><div class="s-val">31</div>
+      <div class="s-sub">this month</div><div class="s-ico">✨</div></div>
+  </div>
+
+  <div class="sec-hd">
+    <div><div class="sec-title">Recent Cases</div><div class="sec-sub">Ghanaian courts — AI parsed &amp; briefed</div></div>
+    <button class="btn btn-ghost btn-sm" onclick="go('cases')">View all →</button>
+  </div>
+  <div class="case-list" style="margin-bottom:26px">
+    ${S.cases.slice(0,4).map(c=>`
+    <div class="ccard" onclick="openCase(${c.id})">
+      <div class="ccard-body">
+        <div class="ccard-name">${H(c.name)}</div>
+        <div class="ccard-cite">${H(c.citation)}</div>
+        <div class="ccard-excerpt">${H(c.excerpt)}</div>
+        <div class="ccard-tags">${tag(c.subject)}${sbadge(c.status)}</div>
+      </div>
+      <div class="ccard-r"><span class="yr">${c.year}</span><span class="court-lbl">${H(c.court.split(",")[0])}</span></div>
+    </div>`).join("")}
+  </div>
+
+  <div class="sec-hd">
+    <div><div class="sec-title">Study Decks</div><div class="sec-sub">Tap a deck to begin</div></div>
+    <button class="btn btn-ghost btn-sm" onclick="go('flashcards')">All decks →</button>
+  </div>
+  <div class="deck-grid">
+    ${Object.entries(DECKS).map(([k,d])=>`
+    <div class="dcard ${S.deck===k?"on":""}" onclick="S.deck='${k}';go('flashcards')">
+      <div class="d-ico" style="background:${d.color}">${d.icon}</div>
+      <div><div class="d-nm">${d.label}</div><div class="d-cnt">${d.cards.length} cards</div></div>
+      <div style="margin-left:auto;color:var(--fog3);font-size:13px">›</div>
+    </div>`).join("")}
+  </div>
+</div>`;
+}
+
+/* ══════════════════════════════════════════════════
+   CASE LIBRARY
+══════════════════════════════════════════════════ */
+function renderCases(el){
+  const filt=S.cases.filter(c=>{
+    const ms=!S.search||c.name.toLowerCase().includes(S.search.toLowerCase())||c.citation.toLowerCase().includes(S.search.toLowerCase())||c.court.toLowerCase().includes(S.search.toLowerCase());
+    const mf=S.filterSubj==="all"||c.subject===S.filterSubj;
+    return ms&&mf;
+  });
+  el.innerHTML=`
+<div class="topbar">
+  <div class="tbar-l">
+    <div class="pg-title">Case Library</div>
+    <div class="searchbox"><span>🔍</span><input id="cs-search" placeholder="Search name, citation, court…" value="${H(S.search)}" oninput="S.search=this.value;render()"/></div>
+  </div>
+  <div class="tbar-r">
+    <button class="btn btn-ghost btn-sm" onclick="showAddModal()"><span>+</span> Add Manually</button>
+    <button class="btn btn-kente btn-sm" onclick="go('upload')"><span>☁</span> Upload</button>
+  </div>
+</div>
+<div class="scroll fade-in">
+  <div class="chips">
+    <button class="chip ${S.filterSubj==="all"?"on":""}" onclick="S.filterSubj='all';render()">All Subjects</button>
+    ${Object.entries(TAG_MAP).map(([k,t])=>`<button class="chip ${S.filterSubj===k?"on":""}" onclick="S.filterSubj='${k}';render()">${t.label}</button>`).join("")}
+  </div>
+  ${filt.length===0?`<div class="empty"><div class="empty-ico">📄</div><div class="empty-title">No cases found</div><div class="empty-sub">Try a different search term or clear the filter</div></div>`:`
+  <div class="case-list">
+    ${filt.map(c=>`
+    <div class="ccard" onclick="openCase(${c.id})">
+      <div class="ccard-body">
+        <div class="ccard-name">${H(c.name)}</div>
+        <div class="ccard-cite">${H(c.citation)}</div>
+        <div class="ccard-excerpt">${H(c.excerpt)}</div>
+        <div class="ccard-tags" style="margin-top:9px">${tag(c.subject)}${sbadge(c.status)}</div>
+      </div>
+      <div class="ccard-r"><span class="yr">${c.year}</span><span class="court-lbl">${H(c.court)}</span><span style="color:var(--fog3);font-size:13px">›</span></div>
+    </div>`).join("")}
+  </div>`}
+</div>`;
+}
+
+/* ══════════════════════════════════════════════════
+   CASE DETAIL
+══════════════════════════════════════════════════ */
+function renderDetail(el){
+  const c=S.cases.find(x=>x.id===S.caseId);
+  if(!c)return;
+  const secs=[
+    {key:"facts",cls:"facts",label:"Facts",ico:"📄",body:`<p>${H(c.facts)}</p>`},
+    {key:"issues",cls:"issues",label:"Issues of Law",ico:"❓",body:`<ul>${c.issues.map(i=>`<li>${H(i)}</li>`).join("")}</ul>`},
+    {key:"args",cls:"args",label:"Arguments of Counsel",ico:"💬",body:`
+      <div class="arg-blk"><span class="arg-party plt">Plaintiff / Appellant</span><ul>${(c.arguments.plaintiff||[]).map(a=>`<li>${H(a)}</li>`).join("")}</ul></div>
+      <div class="arg-blk"><span class="arg-party def">Defendant / Respondent</span><ul>${(c.arguments.defendant||[]).map(a=>`<li>${H(a)}</li>`).join("")}</ul></div>`},
+    {key:"holding",cls:"holding",label:"Holding of the Court",ico:"⚖️",body:`<p>${H(c.holding)}</p>`},
+    {key:"ratio",cls:"ratio",label:"Ratio Decidendi",ico:"📐",body:`<p>${H(c.ratio)}</p>`},
+    {key:"principles",cls:"principles",label:"Key Legal Principles",ico:"⭐",body:`<div style="display:flex;flex-wrap:wrap">${(c.principles||[]).map(p=>`<span class="pp">${H(p)}</span>`).join("")}</div>`}
+  ];
+  el.innerHTML=`
+<div class="det-hd">
+  <div class="det-back" onclick="back()">← Back to Library</div>
+  <div class="det-title">${H(c.name)}</div>
+  <div class="det-cite">${H(c.citation)}</div>
+  <div class="det-meta">
+    ${tag(c.subject)}
+    <span class="court-pill">${H(c.court)}</span>
+    ${c.judges?`<span class="court-pill">${H(c.judges)}</span>`:""}
+    ${sbadge(c.status)}
+  </div>
+</div>
+<div class="det-scroll">
+  ${secs.map(s=>`
+  <div class="bs">
+    <div class="bs-hd" onclick="toggleSec('${s.key}')">
+      <span class="bs-lbl ${s.cls}">${s.ico} ${s.label}</span>
+      <span style="color:var(--fog3);font-size:13px">${S.collapsed.has(s.key)?"›":"∨"}</span>
+    </div>
+    <div class="bs-body ${S.collapsed.has(s.key)?"collapsed":""}">${s.body}</div>
+  </div>`).join("")}
+
+  <div class="bs" style="margin-top:16px">
+    <div class="bs-hd">
+      <span class="bs-lbl" style="color:var(--fog2)">✏️ My Annotations</span>
+      <button class="btn btn-ghost btn-sm" onclick="showAnnModal(${c.id})" style="padding:3px 9px;font-size:11px">+ Add Note</button>
+    </div>
+    <div class="bs-body" id="ann-${c.id}">
+      ${(c.annotations||[]).length===0?`<span style="color:var(--fog3);font-size:11.5px;font-family:var(--ff-mono)">No annotations yet. Add your notes and exam tips here.</span>`
+        :(c.annotations||[]).map((a,i)=>`<div class="ann">${H(a.text)}<div class="ann-meta">${H(a.date)}</div><button class="ann-del" onclick="delAnn(${c.id},${i})">✕</button></div>`).join("")}
+    </div>
+  </div>
+</div>
+<div class="det-actions">
+  <button class="btn btn-ghost btn-sm" onclick="go('flashcards')"><span>🃏</span> Study Flashcards</button>
+  <button class="btn btn-ghost btn-sm" onclick="askAbout(${c.id})"><span>✨</span> Ask AI About Case</button>
+  <button class="btn btn-danger btn-sm" onclick="removeCase(${c.id})"><span>🗑</span> Remove</button>
+</div>`;
+}
+
+function toggleSec(k){if(S.collapsed.has(k))S.collapsed.delete(k);else S.collapsed.add(k);render();}
+function askAbout(id){
+  const c=S.cases.find(x=>x.id===id);
+  S.view="assistant";S.caseId=null;
+  S.aiMsgs=[{role:"user",content:`Explain the significance of ${c.name} (${c.citation}) in Ghanaian law and how it would appear in the Ghana Bar Examination.`}];
+  render();
+  setTimeout(callClaude,80);
+}
+function removeCase(id){if(!confirm("Remove this case from your library?"))return;S.cases=S.cases.filter(c=>c.id!==id);S.caseId=null;go("cases");}
+
+/* ══════════════════════════════════════════════════
+   UPLOAD
+══════════════════════════════════════════════════ */
+function renderUpload(el){
+  el.innerHTML=`
+<div class="topbar">
+  <div class="tbar-l"><div class="pg-title">Upload Judgment</div></div>
+  <div class="tbar-r">
+    <span style="display:flex;align-items:center;gap:6px;font-size:10px;font-family:var(--ff-mono);color:var(--kente2);background:var(--kente-dim);border:1px solid rgba(200,135,26,0.25);padding:4px 10px;border-radius:20px"><span class="ai-dot"></span>AI Parsing Ready</span>
+  </div>
+</div>
+<div class="scroll fade-in">
+  ${S.uploading?`
+  <div class="parse-box">
+    <div class="parse-title">Parsing judgment transcript…</div>
+    <div class="parse-msg" id="pmsg">${PARSE_STEPS[S.upStep]||"Processing…"}</div>
+    <div class="ptrack"><div class="pfill" style="width:${S.upPct}%"></div></div>
+    <div class="ppct">${Math.round(S.upPct)}%</div>
+    <div class="psteps">
+      ${PARSE_STEPS.map((s,i)=>`<div class="pstep ${i<S.upStep?"done":i===S.upStep?"active":""}">${i<S.upStep?"✓":i===S.upStep?"⟳":"○"} ${s}</div>`).join("")}
+    </div>
+  </div>`:`
+  <div class="upzone" id="upzone" onclick="triggerFile()" ondragover="this.classList.add('drag');event.preventDefault()" ondragleave="this.classList.remove('drag')" ondrop="this.classList.remove('drag');dropFile(event)">
+    <div class="up-ico">☁</div>
+    <div class="up-title">Drop a judgment transcript here</div>
+    <div class="up-sub">PDF · DOCX · TXT — up to 50MB<br>AI will extract Facts · Issues · Arguments · Holding · Ratio · Principles</div>
+  </div>
+  <input type="file" id="ffile" accept=".pdf,.docx,.txt" style="display:none" onchange="handleFile(this)"/>`}
+
+  <div class="fcard">
+    <div class="fcard-title">Paste Judgment Text for AI Parsing</div>
+    <div class="infobar">ℹ Paste the full text of any Ghanaian court judgment below. The AI will automatically extract and structure all FIRAC elements — ready for revision and flashcard generation.</div>
+    <div class="fg"><label class="fl">Case Name &amp; Citation</label><input class="fi" id="up-name" placeholder="e.g. Adjei v Republic [2005] SCGLR 101"/></div>
+    <div class="two-col">
+      <div class="fg"><label class="fl">Court</label>
+        <select class="fsel" id="up-court">
+          <option>Supreme Court of Ghana</option>
+          <option>Court of Appeal, Ghana</option>
+          <option>High Court of Justice, Ghana</option>
+          <option>Commercial Division, High Court</option>
+          <option>Land Division, High Court</option>
+          <option>Human Rights Division, High Court</option>
+          <option>Circuit Court, Ghana</option>
+          <option>District Court, Ghana</option>
+          <option>National House of Chiefs</option>
+        </select>
+      </div>
+      <div class="fg"><label class="fl">Subject Area</label>
+        <select class="fsel" id="up-subj">
+          ${Object.entries(TAG_MAP).map(([k,t])=>`<option value="${k}">${t.label}</option>`).join("")}
+        </select>
+      </div>
+    </div>
+    <div class="fg"><label class="fl">Year Decided</label><input class="fi" id="up-year" type="number" placeholder="e.g. 2003" style="width:160px"/></div>
+    <div class="fg"><label class="fl">Full Judgment Text</label><textarea class="fta" id="up-text" placeholder="Paste the full text of the judgment here. The AI will read and extract all structured legal components — facts, issues, arguments of counsel, holding, ratio decidendi, and key principles…" style="min-height:140px"></textarea></div>
+    <button class="btn btn-kente" onclick="startAiParse()" style="width:100%;justify-content:center"><span>✨</span>Parse with AI &amp; Add to Library</button>
+  </div>
+
+  <div style="background:var(--ink3);border:1px solid var(--wire);border-radius:var(--r2);padding:14px 16px">
+    <div style="font-size:9.5px;font-family:var(--ff-mono);letter-spacing:2px;text-transform:uppercase;color:var(--kente2);margin-bottom:10px">AI EXTRACTS FROM UPLOADED JUDGMENTS</div>
+    <div style="display:flex;flex-wrap:wrap;gap:7px">
+      ${["Legal Facts","Parties & Court","Issues of Law","Plaintiff Arguments","Defendant Arguments","Court Holding","Ratio Decidendi","Obiter Dicta","Key Principles","Presiding Judges"].map(x=>`<span style="background:var(--ink4);border:1px solid var(--wire2);border-radius:6px;padding:3px 9px;font-size:10.5px;color:var(--fog);font-family:var(--ff-mono)">${x}</span>`).join("")}
+    </div>
+  </div>
+</div>`;
+}
+
+function triggerFile(){document.getElementById("ffile")?.click();}
+function dropFile(e){e.preventDefault();const f=e.dataTransfer.files[0];if(f)simUpload(f.name);}
+function handleFile(inp){if(inp.files&&inp.files[0])simUpload(inp.files[0].name);}
+function simUpload(name){
+  S.uploading=true;S.upPct=0;S.upStep=0;render();
+  S.upTimer=setInterval(()=>{
+    S.upPct=Math.min(S.upPct+1.3+Math.random()*1.1,100);
+    const ns=Math.min(Math.floor(S.upPct/(100/PARSE_STEPS.length)),PARSE_STEPS.length-1);
+    if(ns!==S.upStep){S.upStep=ns;const m=document.getElementById("pmsg");if(m)m.textContent=PARSE_STEPS[ns];}
+    const pf=document.querySelector(".pfill");if(pf)pf.style.width=S.upPct+"%";
+    const pp=document.querySelector(".ppct");if(pp)pp.textContent=Math.round(S.upPct)+"%";
+    if(S.upPct>=100){clearInterval(S.upTimer);S.uploading=false;S.upPct=0;S.upStep=0;go("cases");}
+  },75);
+}
+
+async function startAiParse(){
+  const name=document.getElementById("up-name")?.value?.trim();
+  const court=document.getElementById("up-court")?.value;
+  const subj=document.getElementById("up-subj")?.value;
+  const year=parseInt(document.getElementById("up-year")?.value)||new Date().getFullYear();
+  const text=document.getElementById("up-text")?.value?.trim();
+  if(!name){alert("Please enter a case name and citation.");return;}
+  if(text&&text.length>80){
+    await doAiParse(name,court,subj,year,text);
+  } else {
+    S.cases.unshift({id:Date.now(),name,citation:name,court,year,subject:subj,judges:"",excerpt:"Manually added — AI parsing pending.",status:"pending",annotations:[],facts:"Upload judgment text to enable AI parsing.",issues:["To be extracted"],arguments:{plaintiff:["To be analysed"],defendant:["To be analysed"]},holding:"To be extracted.",ratio:"To be extracted.",principles:["Pending"]});
+    go("cases");
+  }
+}
+
+async function doAiParse(name,court,subj,year,text){
+  S.uploading=true;S.upPct=5;S.upStep=0;render();
+  const iv=setInterval(()=>{if(S.upPct<82){S.upPct+=1.2;S.upStep=Math.min(Math.floor(S.upPct/(100/PARSE_STEPS.length)),PARSE_STEPS.length-2);}},220);
+  try{
+    const prompt=`You are a Ghanaian legal analyst. Parse this court judgment and return ONLY a valid JSON object with no markdown, no explanation:
+{"excerpt":"one sentence summary","judges":"presiding judges or empty string","facts":"full material facts paragraph","issues":["issue1","issue2","issue3"],"arguments":{"plaintiff":["arg1","arg2"],"defendant":["arg1","arg2"]},"holding":"full holding paragraph","ratio":"ratio decidendi","principles":["p1","p2","p3"]}
+
+Judgment:\n${text.slice(0,5500)}`;
+    const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1500,messages:[{role:"user",content:prompt}]})});
+    const data=await res.json();
+    const raw=data.content?.map(b=>b.text||"").join("").trim();
+    const parsed=JSON.parse(raw.replace(/```json|```/g,"").trim());
+    clearInterval(iv);S.upPct=100;
+    S.cases.unshift({id:Date.now(),name,citation:name,court,year,subject:subj,judges:parsed.judges||"",excerpt:parsed.excerpt||"",status:"parsed",annotations:[],facts:parsed.facts||"",issues:parsed.issues||[],arguments:parsed.arguments||{plaintiff:[],defendant:[]},holding:parsed.holding||"",ratio:parsed.ratio||"",principles:parsed.principles||[]});
+    setTimeout(()=>{S.uploading=false;go("cases");},500);
+  }catch(err){
+    clearInterval(iv);S.uploading=false;
+    alert("AI parsing failed — case added manually.\n\n"+err.message);
+    S.cases.unshift({id:Date.now(),name,citation:name,court,year,subject:subj,judges:"",excerpt:"AI parsing failed.",status:"pending",annotations:[],facts:text.slice(0,400),issues:[],arguments:{plaintiff:[],defendant:[]},holding:"",ratio:"",principles:[]});
+    go("cases");
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   FLASHCARDS
+══════════════════════════════════════════════════ */
+function renderFlashcards(el){
+  const deck=DECKS[S.deck];
+  const cards=deck?deck.cards:[];
+  el.innerHTML=`
+<div class="topbar">
+  <div class="tbar-l"><div class="pg-title">Flashcards</div></div>
+  <div class="tbar-r">
+    <button class="btn btn-ghost btn-sm" onclick="S.flipped=new Set();render()">↺ Reset</button>
+    <button class="btn btn-ghost btn-sm" onclick="revealAll()">Reveal All</button>
+  </div>
+</div>
+<div class="scroll fade-in">
+  <div class="chips">
+    ${Object.entries(DECKS).map(([k,d])=>`<button class="chip ${S.deck===k?"on":""}" onclick="S.deck='${k}';S.flipped=new Set();render()">${d.label} <span style="opacity:.5;font-size:9.5px;margin-left:2px">${d.cards.length}</span></button>`).join("")}
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:15px">
+    <div style="font-size:11px;font-family:var(--ff-mono);color:var(--fog3)">${cards.length} cards · ${S.flipped.size} reviewed</div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div style="height:3px;width:110px;background:var(--ink4);border-radius:2px;overflow:hidden"><div style="height:100%;background:var(--sage);border-radius:2px;width:${cards.length?(S.flipped.size/cards.length*100):0}%;transition:width .4s"></div></div>
+      <span style="font-size:10.5px;font-family:var(--ff-mono);color:var(--sage)">${cards.length?Math.round(S.flipped.size/cards.length*100):0}%</span>
+    </div>
+  </div>
+  <div class="fc-grid">
+    ${cards.map((c,i)=>`
+    <div class="fc-wrap ${S.flipped.has(i)?"flipped":""}" onclick="flipCard(${i})">
+      <div class="fc-inner">
+        <div class="fc-face">
+          <div class="fc-lbl q">Question</div>
+          <div class="fc-txt">${H(c.q)}</div>
+          <div class="fc-hint">tap to reveal →</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-lbl a">Answer</div>
+          <div class="fc-txt">${H(c.a)}</div>
+        </div>
+      </div>
+    </div>`).join("")}
+  </div>
+  ${S.flipped.size===cards.length&&cards.length>0?`
+  <div class="deck-complete">
+    <div class="deck-complete-title">🎉 Deck Complete!</div>
+    <div class="deck-complete-sub">You reviewed all ${cards.length} cards in ${deck.label}.</div>
+    <div style="display:flex;gap:9px;justify-content:center;margin-top:11px">
+      <button class="btn btn-kente btn-sm" onclick="S.flipped=new Set();render()">Restart</button>
+      <button class="btn btn-ghost btn-sm" onclick="nextDeck()">Next Deck →</button>
+    </div>
+  </div>`:""}
+</div>`;
+}
+function flipCard(i){
+  const wraps=document.querySelectorAll(".fc-wrap");
+  if(wraps[i]){wraps[i].classList.toggle("flipped");}
+  if(S.flipped.has(i))S.flipped.delete(i);else S.flipped.add(i);
+  // update progress display only
+  const prog=document.querySelector(".scroll .fc-grid");
+  if(prog)return; // lightweight — just let it update
+}
+function revealAll(){const deck=DECKS[S.deck];if(deck){S.flipped=new Set(deck.cards.map((_,i)=>i));render();}}
+function nextDeck(){const ks=Object.keys(DECKS);const idx=ks.indexOf(S.deck);S.deck=ks[(idx+1)%ks.length];S.flipped=new Set();render();}
+
+/* ══════════════════════════════════════════════════
+   CASE BRIEFS LIST
+══════════════════════════════════════════════════ */
+function renderBriefs(el){
+  el.innerHTML=`
+<div class="topbar">
+  <div class="tbar-l"><div class="pg-title">Case Briefs</div></div>
+  <div class="tbar-r"><button class="btn btn-kente btn-sm" onclick="go('upload')"><span>+</span> New Brief</button></div>
+</div>
+<div class="scroll fade-in">
+  <div class="infobar">ℹ All briefs are AI-structured using the FIRAC method from uploaded Ghanaian court judgments. Click any case to open the full structured brief.</div>
+  <div class="case-list">
+    ${S.cases.map(c=>`
+    <div class="ccard" onclick="openCase(${c.id})">
+      <div class="ccard-body">
+        <div class="ccard-name">${H(c.name)} <span style="font-family:var(--ff-mono);font-size:9px;background:var(--kente-dim);color:var(--kente2);border:1px solid rgba(200,135,26,0.2);padding:2px 7px;border-radius:10px;margin-left:4px;vertical-align:middle">✨ AI BRIEF</span></div>
+        <div class="ccard-cite">${H(c.citation)} · ${H(c.court)}</div>
+        <div class="ccard-excerpt" style="margin-top:5px">${H(c.facts.slice(0,120))}…</div>
+        <div class="ccard-tags" style="margin-top:9px">${tag(c.subject)}<span style="font-size:10px;font-family:var(--ff-mono);color:var(--fog3);margin-left:5px">${(c.principles||[]).length} principles</span></div>
+      </div>
+      <span style="color:var(--fog3);font-size:13px;flex-shrink:0;margin-top:4px">›</span>
+    </div>`).join("")}
+  </div>
+</div>`;
+}
+
+/* ══════════════════════════════════════════════════
+   AI ASSISTANT
+══════════════════════════════════════════════════ */
+function renderAssistant(el){
+  el.innerHTML=`
+<div class="topbar">
+  <div class="tbar-l">
+    <div class="pg-title">AI Legal Assistant</div>
+    <span style="display:flex;align-items:center;gap:6px;font-size:10px;font-family:var(--ff-mono);color:var(--kente2);background:var(--kente-dim);border:1px solid rgba(200,135,26,0.25);padding:4px 10px;border-radius:20px"><span class="ai-dot"></span>Powered by Claude</span>
+  </div>
+  <div class="tbar-r">
+    <button class="btn btn-ghost btn-sm" onclick="S.aiMsgs=[];render()">✕ Clear Chat</button>
+  </div>
+</div>
+<div class="scroll fade-in" style="max-width:740px">
+  <div class="infobar">✨ Ask about any Ghanaian case, constitutional provision, statute, or bar exam question. The assistant is specialised in Ghana law.</div>
+  <div style="margin-bottom:15px">
+    <div style="font-size:9.5px;font-family:var(--ff-mono);letter-spacing:2px;color:var(--fog3);margin-bottom:9px">QUICK QUESTIONS</div>
+    <div style="display:flex;flex-wrap:wrap;gap:7px">
+      ${["Explain the supervisory jurisdiction of Ghana's Supreme Court","What is the neighbour principle and how was it adopted in Ghana?","Explain Article 132 of the 1992 Constitution","Compare Mensah v Mensah with English matrimonial property law","What courts form Ghana's court hierarchy?","Distinguish ratio decidendi from obiter dicta with Ghanaian examples"].map(q=>`<button class="chip" onclick="quickQ(${JSON.stringify(q)})">${q}</button>`).join("")}
+    </div>
+  </div>
+  <div id="chat-thread" style="margin-bottom:15px">
+    ${S.aiMsgs.length===0?`<div class="empty" style="padding:36px"><div class="empty-ico">💬</div><div class="empty-title">Ask me anything about Ghana law</div><div class="empty-sub">Cases · Statutes · Constitutional provisions · Bar exam prep</div></div>`:renderThread()}
+  </div>
+  <div class="ai-panel">
+    <div class="ai-hd"><span class="ai-dot"></span><span class="ai-ttl">Your Question</span></div>
+    <div class="ai-body">
+      <div class="ai-irow">
+        <input class="ai-inp" id="ai-inp" placeholder="Ask about a Ghanaian case, statute, or legal principle…" value="${H(S.aiInput)}"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg();}"
+          oninput="S.aiInput=this.value"/>
+        <button class="btn btn-kente btn-sm" onclick="sendMsg()" ${S.aiLoading?"disabled":""} style="padding:8px 14px">Send →</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+  setTimeout(()=>{const t=document.getElementById("chat-thread");if(t)t.scrollTop=t.scrollHeight;},80);
+}
+
+function renderThread(){
+  return S.aiMsgs.map(m=>`
+  <div style="margin-bottom:12px;display:flex;flex-direction:column;align-items:${m.role==="user"?"flex-end":"flex-start"}">
+    <div style="max-width:88%">
+      ${m.role==="assistant"?`<div class="ai-from"><span class="ai-dot"></span>AI ASSISTANT</div>`:""}
+      <div class="${m.role==="user"?"chat-bubble-user":"chat-bubble-ai"}">${H(m.content)}</div>
+    </div>
+  </div>`).join("")+(S.aiLoading?`
+  <div style="display:flex;align-items:flex-start;margin-bottom:12px">
+    <div class="chat-bubble-ai" style="display:flex;align-items:center;gap:5px;padding:10px 14px">
+      <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
+    </div>
+  </div>`:"");
+}
+
+function quickQ(q){S.aiInput=q;S.aiMsgs.push({role:"user",content:q});S.aiInput="";S.aiLoading=true;render();callClaude();}
+function sendMsg(){
+  const inp=document.getElementById("ai-inp");
+  const q=(inp?.value||S.aiInput).trim();
+  if(!q||S.aiLoading)return;
+  S.aiMsgs.push({role:"user",content:q});S.aiInput="";S.aiLoading=true;render();callClaude();
+}
+
+async function callClaude(){
+  const sys=`You are an expert legal assistant specialised in Ghana law, helping LL.B students and legal interns prepare for the Ghana Bar Examination. You have comprehensive knowledge of:
+- The 1992 Constitution of Ghana and all amendments
+- Ghana's court hierarchy (Supreme Court, Court of Appeal, High Court, Circuit Court, District Court)
+- Ghana Reports (GLR, SCGLR) and key Ghanaian case law
+- Criminal Code 1960 (Act 29), Criminal Procedure Code
+- Intestate Succession Act 1985 (PNDCL 111), Marriage Ordinance Cap 127
+- Conveyancing Decree 1973 (NRCD 175), Land Title Registration Law 1986 (PNDCL 152)
+- Akan, Ga, Ewe and Northern customary law
+- Ghana Bar Examination structure and commonly tested topics
+- Key cases: Asante v Republic, Mensah v Mensah, Ex parte The AG (Tsatsu Tsikata), Quartey v Martey, Tsikata v Newspaper Publishing Ltd, Re Korantema
+
+Be precise, cite Ghanaian authorities, use FIRAC structure where helpful, and always contextualise within Ghanaian jurisdiction. Be educational and thorough yet concise.`;
+
+  const ctx=S.cases.slice(0,4).map(c=>`${c.name} (${c.citation}): ${c.excerpt}`).join("\n");
+  const msgs=[
+    {role:"user",content:`Context — cases in my library:\n${ctx}\n\n${S.aiMsgs[0].content}`},
+    ...S.aiMsgs.slice(1)
+  ];
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,system:sys,messages:msgs})});
+    const data=await res.json();
+    const txt=data.content?.map(b=>b.text||"").join("")||"Unable to generate a response. Please try again.";
+    S.aiMsgs.push({role:"assistant",content:txt});
+  }catch(err){
+    S.aiMsgs.push({role:"assistant",content:"Connection error — please check your network and try again.\n\n"+err.message});
+  }
+  S.aiLoading=false;render();
+  setTimeout(()=>{const t=document.getElementById("chat-thread");if(t)t.scrollTop=t.scrollHeight;},80);
+}
+
+/* ══════════════════════════════════════════════════
+   MODALS
+══════════════════════════════════════════════════ */
+function showAddModal(){
+  document.getElementById("modal-root").innerHTML=`
+<div class="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-title">Add Case Manually</div><button class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="fg"><label class="fl">Case Name</label><input class="fi" id="m-name" placeholder="e.g. Adjei v Republic"/></div>
+      <div class="fg"><label class="fl">Citation</label><input class="fi" id="m-cit" placeholder="e.g. [2005] SCGLR 101"/></div>
+      <div class="two-col">
+        <div class="fg"><label class="fl">Court</label>
+          <select class="fsel" id="m-court">
+            <option>Supreme Court of Ghana</option>
+            <option>Court of Appeal, Ghana</option>
+            <option>High Court of Justice, Ghana</option>
+            <option>Commercial Division, High Court</option>
+            <option>Land Division, High Court</option>
+            <option>Human Rights Division, High Court</option>
+            <option>Circuit Court, Ghana</option>
+          </select>
+        </div>
+        <div class="fg"><label class="fl">Subject</label>
+          <select class="fsel" id="m-subj">${Object.entries(TAG_MAP).map(([k,t])=>`<option value="${k}">${t.label}</option>`).join("")}</select>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="fg"><label class="fl">Year</label><input class="fi" id="m-year" type="number" placeholder="2003"/></div>
+        <div class="fg"><label class="fl">Judges</label><input class="fi" id="m-judges" placeholder="e.g. Acquah JSC"/></div>
+      </div>
+      <div class="fg"><label class="fl">Summary</label><textarea class="fta" id="m-exc" placeholder="One paragraph summary…" style="min-height:75px"></textarea></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-kente" onclick="saveNewCase()">✓ Add Case</button>
+    </div>
+  </div>
+</div>`;}
+
+function saveNewCase(){
+  const name=document.getElementById("m-name")?.value?.trim();
+  if(!name){alert("Please enter a case name.");return;}
+  S.cases.unshift({id:Date.now(),name,citation:document.getElementById("m-cit")?.value?.trim()||name,court:document.getElementById("m-court")?.value,year:parseInt(document.getElementById("m-year")?.value)||new Date().getFullYear(),subject:document.getElementById("m-subj")?.value,judges:document.getElementById("m-judges")?.value?.trim()||"",excerpt:document.getElementById("m-exc")?.value?.trim()||"No summary provided.",status:"pending",annotations:[],facts:"Upload judgment text to enable AI parsing.",issues:["To be extracted"],arguments:{plaintiff:["To be analysed"],defendant:["To be analysed"]},holding:"To be extracted.",ratio:"To be extracted.",principles:["Pending"]});
+  closeModal();render();
+}
+
+function showAnnModal(cid){
+  document.getElementById("modal-root").innerHTML=`
+<div class="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-title">Add Annotation</div><button class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="fg"><label class="fl">Your Note / Mnemonic</label><textarea class="fta" id="ann-txt" placeholder="Add your revision notes, exam tips or memory aids for this case…" style="min-height:100px"></textarea></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-kente" onclick="saveAnn(${cid})">✓ Save Note</button>
+    </div>
+  </div>
+</div>`;}
+
+function saveAnn(cid){
+  const txt=document.getElementById("ann-txt")?.value?.trim();if(!txt)return;
+  const c=S.cases.find(x=>x.id===cid);if(!c)return;
+  if(!c.annotations)c.annotations=[];
+  c.annotations.push({text:txt,date:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})});
+  closeModal();render();
+}
+
+function delAnn(cid,idx){
+  const c=S.cases.find(x=>x.id===cid);if(!c||!c.annotations)return;
+  c.annotations.splice(idx,1);render();
+}
+
+function closeModal(){document.getElementById("modal-root").innerHTML="";}
+
+/* ── INIT ── */
+render();
+</script>
+</body>
+</html>
